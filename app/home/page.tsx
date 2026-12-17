@@ -1,4 +1,6 @@
 'use client'
+import AuthLinks from '@/components/AuthLinks'
+import DiscoveryOfDay from '@/components/DiscoveryOfDay'
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import VideoBackdrop from '@/components/VideoBackdrop'
@@ -27,10 +29,20 @@ export default function Home() {
       <div className="fixed inset-0 z-0 transition-opacity duration-1000" style={{ opacity: showGL ? 1 : 0 }}><Universe focus={focus} free={free} zoom={zoom} onSelect={setFocus} /></div>
       <ShootingCursor /><AmbientSound />
       <nav className="fixed left-1/2 top-3 z-30 flex -translate-x-1/2 gap-1 whitespace-nowrap rounded-full border border-white/15 bg-black/40 px-2 py-1.5 text-sm backdrop-blur">
-        {['Home', 'Explore', 'Academy', 'Campus', 'Missions', 'Opportunities', 'My Orbit'].map((n, i) =>
-          <a key={n} href={`#s${i}`} className={`rounded-full px-3 py-1 hover:bg-white/10 ${scene === i ? 'text-white' : 'text-slate-400'}`}>{n}</a>)}
-        <a href="/login" className="px-3 py-1 text-slate-300">Log in</a><a href="/register" className="rounded-full bg-white px-3 py-1 text-black">Register</a>
-      </nav>
+
+  {['Home', 'Explore', 'Academy', 'Campus', 'Missions', 'Opportunities', 'My Orbit'].map((n, i) =>
+    <a
+      key={n}
+      href={`#s${i}`}
+      className={`rounded-full px-3 py-1 hover:bg-white/10 ${scene === i ? 'text-white' : 'text-slate-400'}`}
+    >
+      {n}
+    </a>
+  )}
+
+  <AuthLinks />
+
+</nav>
       <div className={`relative z-10 transition-opacity duration-700 ${free || focus >= 0 ? 'pointer-events-none opacity-0' : ''}`}>
         {SCENES.map((s, i) => (
           <section key={s.id} id={s.id} className={`flex min-h-screen items-center px-[7vw] py-24 ${i % 2 ? 'justify-end' : ''}`}>
@@ -39,8 +51,11 @@ export default function Home() {
               <h2 className={`font-serif font-normal leading-tight ${i ? 'text-5xl' : 'text-8xl tracking-widest'}`}>{s.title}</h2>
               <p className="mt-4 text-slate-300">{s.text}</p>
               {i === 0 && <button onClick={() => setFree(true)} className="mt-6 rounded-full border border-white/25 px-6 py-3 hover:bg-white/10">Explore freely</button>}
-              {i === 1 && <div className="mt-4 flex flex-wrap gap-2">{PLANETS.map((q, j) =>
+              {i === 1 && <div className="mt-4 flex flex-wrap gap-2">{i === 1 && <DiscoveryOfDay />}{PLANETS.map((q, j) =>
                 <button key={q.name} onClick={() => setFocus(j)} className="rounded-full border border-white/20 px-3 py-1 text-sm hover:bg-white/10">{q.name}</button>)}</div>}
+              {i === 2 && <a href="/academy" className="mt-6 inline-block rounded-full bg-white px-6 py-3 text-black">Open Academy</a>}
+              {i === 3 && <a href="/campus" className="mt-6 inline-block rounded-full bg-white px-6 py-3 text-black">Open Campus</a>}
+              {i === 5 && <a href="/opportunities" className="mt-6 inline-block rounded-full bg-white px-6 py-3 text-black">Open Opportunities Radar</a>}  
               {i === 6 && <button onClick={() => { scrollTo(0, 0); setFree(true) }} className="mt-6 rounded-full bg-white px-7 py-3 text-black">Start Exploring</button>}
             </div>
           </section>))}
